@@ -39,6 +39,8 @@ docker compose run --rm tests               # all claim tests (they flush Redis 
 docker compose run --rm tests python -m demo.run   # the scripted demo (press Enter between steps)
 ```
 
+Ran the PoC before with a different .env? Run `docker compose down -v` first: the data volumes keep the first run's passwords, so Neo4j refuses the new ones. This deletes only the PoC's synthetic data, which the seed step rebuilds.
+
 On Windows without Bash, copy `.env.example` to `.env` and fill each value with any long random string.
 
 - API and interactive docs: http://localhost:8000/docs (sign in with `POST /dev/token` and a handle such as `staff-a`)
